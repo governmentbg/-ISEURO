@@ -1,0 +1,379 @@
+.header {
+    position: relative;
+    padding-top: $main-gutter/2;
+    z-index: 2;
+    // z-index: 1;
+    background-color: $header-background;
+
+    & > .row {
+        padding: $main-gutter * 2;
+    }
+
+    video,
+    .video-js {
+        background-color: transparent;
+    }
+
+    &__contacts {
+        margin-top: -5px;
+        line-height: 1;
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1;
+        }
+        .header__phone {
+            display: block;
+            color: $black-100;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+    }
+    &__title {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        padding-top: $main-gutter;
+        padding-bottom: $main-gutter;
+        margin-bottom: 0;
+
+        min-height: 79px;
+    }
+
+    &__nav {
+        width: 100%;
+    }
+
+    .social {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: $main-gutter;
+
+        &__link {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            margin: $main-gutter/4;
+            background-size: contain;
+            background-repeat: no-repeat;
+
+            &--facebook {
+                background-image: url(../images/svg/facebook-white.svg);
+            }
+            &--instagram {
+                background-image: url(../images/svg/instagram-white.svg);
+            }
+            &--twitter {
+                background-image: url(../images/svg/x-white.svg);
+            }
+            &--linkedin {
+                background-image: url(../images/svg/linkedin-white.svg);
+            }
+            &--tiktok {
+                background-image: url(../images/svg/tiktok-white.svg);
+            }
+        }
+    }
+}
+
+main {
+    background-color: white;
+    position: relative;
+    box-shadow: 0px 100px 80px rgba($blue-100, 0.07), 0px 41.7776px 33.4221px rgba($blue-100, 0.0503198), 0px 22.3363px 17.869px rgba($blue-100, 0.0417275), 0px 12.5216px 10.0172px rgba($blue-100, 0.035), 0px 6.6501px 5.32008px rgba($blue-100, 0.0282725), 0px 2.76726px 2.21381px rgba($blue-100, 0.0196802);
+
+    z-index: 1;
+}
+
+.banners-section {
+    padding-top: $main-gutter * 4;
+    padding-bottom: $main-gutter * 4;
+}
+
+.footer {
+    position: sticky;
+    bottom: 0;
+    // z-index: 0;
+    z-index: 0;
+
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+
+    // background-image: linear-gradient(darken($blue-5, 10), transparent 8rem);
+    background-color: $blue-5;
+
+    &__title {
+        padding-left: 112px;
+        margin-bottom: 0;
+
+        font-size: 1.25rem;
+        font-weight: 500;
+        text-transform: none;
+
+        span {
+            color: $blue-100;
+            font-weight: 800;
+            display: block;
+        }
+    }
+
+    a:not(.logo) {
+        color: $blue-100;
+
+        &:hover,
+        &:focus {
+            color: inherit;
+        }
+    }
+
+    .logo {
+        &:hover,
+        &:focus {
+            color: $blue-100;
+        }
+    }
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    font-size: 0.87rem;
+
+    letter-spacing: -0.1px;
+    line-height: 1.4;
+
+    &__header {
+        font-size: 0.87rem;
+        margin-bottom: auto;
+        text-transform: unset;
+        font-weight: 700;
+    }
+
+    &__data {
+        margin-top: $main-gutter;
+        list-style: none;
+        padding-left: 0;
+
+        &--tel {
+            display: inline-block;
+
+            &:after {
+                content: ' | ';
+            }
+        }
+
+        &--mail {
+            display: inline-block;
+            color: $blue-100;
+        }
+    }
+
+    padding-left: 100px;
+
+    background-size: 85px;
+    background-repeat: no-repeat;
+    background-position: left top;
+
+    &__web {
+        font-weight: 700;
+        color: $blue-100;
+    }
+
+    &--mf {
+        background-image: url(../images/svg/mf-logo.svg);
+        background-size: 100px;
+        background-position: left -5px top;
+    }
+
+    &--bnb {
+        background-image: url(../images/svg/logo-bnb.svg);
+    }
+}
+
+.copyrights {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.1px;
+    // text-align: right;
+
+    p {
+        margin-bottom: 0;
+    }
+
+    a {
+        display: inline-block;
+        margin-left: $main-gutter/4;
+        text-decoration: underline;
+    }
+}
+
+@include respond-min(lg) {
+    .container-lg-fluid {
+        display: flex;
+        flex-wrap: inherit;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: unset;
+        padding-right: var(--bs-gutter-x, 0.75rem);
+        padding-left: var(--bs-gutter-x, 0.75rem);
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+@include respond-max(md) {
+    .header {
+        &__title {
+            padding-top: $main-gutter;
+            padding-bottom: $main-gutter;
+        }
+        &__contacts {
+            display: none;
+        }
+    }
+
+    .footer {
+        position: static;
+        padding-bottom: $main-gutter * 4;
+
+        .logo {
+            margin-bottom: $main-gutter * 2;
+        }
+    }
+
+    .copyrights {
+        margin-top: $main-gutter * 2;
+        text-align: left;
+    }
+}
+
+.dark {
+    color: white;
+    background-color: $blue-100;
+
+    a {
+        color: inherit;
+        &:hover,
+        &:focus {
+            color: inherit;
+        }
+    }
+    .section-title {
+        color: white !important;
+    }
+
+    .home-section__more {
+        border-radius: 16px;
+        background: url(../images/svg/arrow-right-white.svg) right 15px center no-repeat;
+        background-size: $main-gutter;
+
+        transition: all 0.4s ease;
+
+        &:focus,
+        &:hover {
+            color: $blue-100;
+
+            background: url(../images/svg/arrow-right-blue.svg) right 15px center no-repeat;
+            background-size: $main-gutter;
+            background-color: white;
+        }
+    }
+}
+.medium {
+    color: white;
+    background-color: $blue-75;
+
+    a {
+        color: inherit;
+        &:hover,
+        &:focus {
+            color: inherit;
+        }
+    }
+    .section-title {
+        color: white !important;
+    }
+
+    .home-section__more {
+        border-radius: 16px;
+        background: url(../images/svg/arrow-right-white.svg) right 15px center no-repeat;
+        background-size: $main-gutter;
+
+        transition: all 0.4s ease;
+
+        &:focus,
+        &:hover {
+            color: $blue-100;
+
+            background: url(../images/svg/arrow-right-blue.svg) right 15px center no-repeat;
+            background-size: $main-gutter;
+            background-color: white;
+        }
+    }
+}
+.light {
+    color: $blue-100;
+    background-color: $blue-25;
+
+    a {
+        color: inherit;
+        &:hover,
+        &:focus {
+            color: inherit;
+        }
+    }
+    .section-title {
+        color: $blue-25;
+    }
+
+    .home-section__more {
+        border-radius: 16px;
+        background: url(../images/svg/arrow-right-blue.svg) right 15px center no-repeat;
+        background-size: $main-gutter;
+
+        transition: all 0.4s ease;
+
+        &:focus,
+        &:hover {
+            color: $blue-100;
+
+            background: url(../images/svg/arrow-right-blue.svg) right 15px center no-repeat;
+            background-size: $main-gutter;
+            background-color: white;
+        }
+    }
+}
+.white {
+    color: $blue-100;
+    background-color: white;
+
+    a {
+        color: inherit;
+        &:hover,
+        &:focus {
+            color: inherit;
+        }
+    }
+
+    .home-section__more {
+        border-radius: 16px;
+        background: url(../images/svg/arrow-right-white.svg) right 15px center no-repeat;
+        background-size: $main-gutter;
+
+        transition: all 0.4s ease;
+
+        &:focus,
+        &:hover {
+            color: white;
+
+            background: url(../images/svg/arrow-right-blue.svg) right 15px center no-repeat;
+            background-size: $main-gutter;
+            background-color: $blue-100;
+        }
+    }
+}

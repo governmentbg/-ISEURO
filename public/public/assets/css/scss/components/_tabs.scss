@@ -1,0 +1,116 @@
+.tabs {
+    --tabsWidth: 100%;
+    --tabOffset: 0;
+    position: relative;
+    width: 100%;
+    // min-height: 4.5rem;
+    display: flex;
+
+    // padding: $main-gutter;
+    // border-radius: 2.25rem;
+    background-color: $blue-5;
+    margin-bottom: 0 !important;
+
+    &:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 10px;
+        display: block;
+        width: 50%;
+        width: var(--tabsWidth);
+        left: var(--tabOffset);
+        height: 100%;
+
+        border-radius: 2.25rem;
+        background-color: $blue-100;
+
+        transition: left 0.5s ease;
+    }
+
+    &--right {
+        &:before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            // left: calc(50% - 0.62rem);
+            left: var(--tabOffset);
+            background-color: $blue-100;
+        }
+    }
+
+    &__container {
+        padding: $main-gutter;
+        border-radius: 2.25rem;
+        background-color: $blue-5;
+        margin-bottom: 20px;
+    }
+
+    &__item {
+        position: relative;
+        // width: var(--tabsWidth);
+        flex: 0 0 var(--tabsWidth);
+        height: 100%;
+        display: flex;
+        align-items: center;
+
+        border-radius: 2.25rem;
+    }
+    &__btn {
+        width: 100%;
+
+        color: $blue-100;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.3;
+
+        &:focus,
+        &:hover {
+            color: $blue-100;
+        }
+
+        &.active {
+            color: white;
+        }
+    }
+}
+
+.tab-pane {
+    height: 100%;
+}
+
+@include respond-max(lg) {
+    .tabs {
+        display: block;
+
+        padding: 0;
+        border-radius: 0;
+
+        &:before {
+            width: calc(100% - 20px);
+            top: var(--tabOffset);
+            height: calc(var(--tabsWidth));
+            left: 10px;
+            transition: top 0.5s ease;
+        }
+
+        &__item {
+            min-height: 50px;
+        }
+
+        // &--right {
+        //     &:before {
+        //         left: 10px;
+        //         top: 50%;
+        //     }
+        // }
+    }
+}
+
+@include respond-max(sm) {
+    .tabs {
+        &__container {
+            border-radius: 0;
+        }
+    }
+}

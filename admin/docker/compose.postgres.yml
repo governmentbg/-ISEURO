@@ -1,0 +1,16 @@
+version: "3"
+
+services:
+    app:
+        environment:
+            DATABASE: "postgre://postgres:postgres@database/postgres?schema=public&persist=1"
+        depends_on:
+            - database
+    database:
+        image: postgres:latest
+        restart: always
+        environment:
+            POSTGRES_PASSWORD: postgres
+        volumes:
+            - ./../storage/database/postgre/:/dataset/
+            - ./postgres.sh:/docker-entrypoint-initdb.d/postgres.sh

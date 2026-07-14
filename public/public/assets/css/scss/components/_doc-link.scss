@@ -1,0 +1,102 @@
+.doc-link {
+    display: block;
+    padding: $main-gutter * 4;
+    height: 100%;
+
+    &__title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 0;
+    }
+
+    &__descr {
+        display: block;
+        color: $black-50;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    &__meta {
+        display: inline-block;
+        color: $black-50;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.4;
+
+        &:after {
+            content: "";
+            margin-right: 5px;
+            padding-left: 2px;
+            border-right: 2px solid $blue-25;
+        }
+
+        &:last-of-type {
+            &:after {
+                display: none;
+            }
+        }
+    }
+}
+
+.doc-grid {
+    & > div[class*="col"] {
+        &:hover {
+            background-color: $blue-5;
+            color: $blue-75;
+
+            a {
+                color: inherit;
+            }
+        }
+        border-bottom: 2px solid $blue-25;
+
+        // &:last-of-type {
+        //     border-bottom: 0;
+        // }
+    }
+
+    @include respond-min(md) {
+        & > div[class*="col"] {
+            border-right: 2px solid $blue-25;
+        }
+
+        & > div[class*="col"]:nth-child(2),
+        & > div[class*="col"]:nth-child(4),
+        & > div[class*="col"]:nth-child(6) {
+            border-right: 0;
+        }
+
+        & > div[class*="col"]:nth-child(5),
+        & > div[class*="col"]:nth-child(6) {
+            border-bottom: 0;
+        }
+
+        &:last-of-type {
+            border-bottom: 0;
+        }
+    }
+
+    @include respond-min(lg) {
+        & > div[class*="col"] {
+            border-right: 2px solid $blue-25;
+        }
+
+        & > div[class*="col"]:nth-child(3),
+        & > div[class*="col"]:nth-child(6) {
+            border-right: 0;
+        }
+
+        & > div[class*="col"]:nth-child(2),
+        & > div[class*="col"]:nth-child(4) {
+            border-right: 2px solid $blue-25;
+        }
+
+        & > div[class*="col"]:nth-child(4),
+        & > div[class*="col"]:nth-child(5),
+        & > div[class*="col"]:nth-child(6) {
+            border-bottom: 0;
+        }
+    }
+}

@@ -1,0 +1,19 @@
+
+version: "3"
+
+volumes:
+    shared:
+
+services:
+    web:
+        image: !reset null
+        build:
+            dockerfile: httpd.dockerfile
+        volumes:
+            - ./../public/:/usr/local/apache2/htdocs/
+            - shared:/shared:ro
+        depends_on:
+            - app
+    app:
+        environment:
+            SENDFILE: "apache:/shared/sendfile"

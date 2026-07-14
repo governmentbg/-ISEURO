@@ -1,0 +1,35 @@
+parameters:
+	level: 8
+	paths:
+		- ../../app
+		- ../../public
+		- ../../scripts
+	phpVersion: 80200
+	treatPhpDocTypesAsCertain: false
+	checkMissingIterableValueType: false
+	ignoreErrors:
+		- 
+			message: '#Call to an undefined method vakata\\database\\schema\\Entity#'
+	universalObjectCratesClasses:
+		- vakata\user\User
+		- vakata\user\UserInterface
+		- vakata\phptree\Node
+		- vakata\database\schema\Entity
+		- vakata\html\TableRow
+	polluteScopeWithLoopInitialAssignments: false
+	polluteScopeWithAlwaysIterableForeach: false
+	checkAlwaysTrueCheckTypeFunctionCall: true
+	checkAlwaysTrueInstanceof: true
+	checkAlwaysTrueStrictComparison: true
+	checkExplicitMixedMissingReturn: true
+	checkFunctionNameCase: true
+	checkInternalClassCaseSensitivity: true
+	reportMaybesInMethodSignatures: true
+	reportMaybesInPropertyPhpDocTypes: true
+	reportStaticMethodSignatures: true
+	checkTooWideReturnTypesInProtectedAndPublicMethods: true
+	checkUninitializedProperties: true
+	checkDynamicProperties: true
+	checkBenevolentUnionTypes: true
+	reportAlwaysTrueInLastCondition: true
+	reportWrongPhpDocTypeInVarTag: true

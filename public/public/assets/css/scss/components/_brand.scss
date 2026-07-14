@@ -1,0 +1,171 @@
+.brand {
+    // display: flex;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
+    // flex-direction: column;
+
+    margin-top: $main-gutter;
+    margin-bottom: $main-gutter;
+    // display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 0;
+    height: 0;
+    // flex: 0 0 60px;
+
+    background-image: url(../images/svg/euro-logo.svg);
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    // min-height: 79px;
+    min-height: 100px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+
+    &--rise {
+        opacity: 1;
+        visibility: visible;
+        width: 400px;
+        // width: 262px;
+        // height: 79px;
+        // height: 100px;
+        aspect-ratio: 131/40;
+        background-color: transparent;
+        animation: 0.3s linear brand-rise;
+    }
+
+    &:hover,
+    &:focus {
+        color: inherit;
+    }
+
+    @keyframes brand-rise {
+        0% {
+            opacity: 0;
+            height: 0;
+        }
+        100% {
+            opacity: 1;
+            height: 79px;
+        }
+    }
+
+    &-video {
+        // display: none;
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        background-color: $header-background;
+        // aspect-ratio: 16/9;
+        opacity: 0;
+
+        .video-js,
+        .vjs-tech {
+            // pointer-events: none;
+            clip-path: inset(2px 2px);
+            border-radius: 0;
+            border: 0;
+            background-color: $header-background;
+
+            * > * {
+                border: transparent;
+                border: 0;
+                background-color: transparent;
+                outline: 0;
+                outline: none;
+            }
+        }
+
+        .vjs-control-bar,
+        .vjs-loading-spinner,
+        .vjs-big-play-button,
+        .vjs-modal-dialog,
+        .vjs-error-display,
+        .vjs-big-play-button,
+        .vjs-text-track-display,
+        .vjs-poster {
+            display: none;
+        }
+
+        &--opacity {
+            opacity: 1;
+        }
+
+        &--dismissed {
+            display: none;
+            animation: 0.2s linear hide-video;
+        }
+
+        @keyframes hide-video {
+            0% {
+                top: unset;
+                bottom: 0;
+                display: block;
+                opacity: 1;
+            }
+            100% {
+                top: unset;
+                bottom: 0;
+                height: 0;
+                opacity: 0;
+                display: none;
+            }
+        }
+    }
+}
+
+html[lang*='bg'] {
+    .brand {
+        background-image: url(../images/svg/euro-logo.svg);
+    }
+}
+
+html[lang*='en'] {
+    .brand {
+        background-image: url(../images/svg/euro-logo-en.svg);
+    }
+}
+
+// @include respond-min(md) {
+//     .brand {
+//         flex-direction: row;
+
+//         &__text {
+//             flex: 0 0 50%;
+//             font-size: 2rem;
+//             font-weight: 400;
+//             line-height: 1;
+//             text-align: right;
+
+//             span {
+//                 display: block;
+//                 font-size: 2rem;
+//                 color: $blue-100;
+//                 font-weight: 800;
+
+//                 &:first-of-type {
+//                     color: $text-color;
+//                     font-size: 0.81rem;
+//                     font-weight: 600;
+//                 }
+//             }
+//         }
+
+//         &:after {
+//             margin-top: 0;
+//             margin-bottom: 0;
+//             margin-left: $main-gutter * 2;
+//             margin-right: unset;
+//             // width: 262px;
+//             // height: 79px;
+//             flex: 0 0 50%;
+//             background-position: left center;
+//         }
+//     }
+// }

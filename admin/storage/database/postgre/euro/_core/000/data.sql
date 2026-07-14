@@ -1,0 +1,16 @@
+UPDATE modules SET pos = pos + 1 WHERE pos > 3;
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('videos', 1, 1, 1, 'cms', '\euro\modules\site\videos\VideosController', 4, 'play', 'teal');
+UPDATE modules SET pos = pos + 1 WHERE pos > 4;
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('events', 1, 1, 1, 'cms', '\euro\modules\site\events\EventsController', 5, 'calendar alternate outline', 'teal');
+UPDATE modules SET pos = pos + 1 WHERE pos > 5;
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('questions', 1, 1, 1, 'cms', '\euro\modules\site\questions\QuestionsController', 6, 'question', 'teal');
+UPDATE modules SET pos = pos + 1 WHERE pos > 6;
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('milestones', 1, 1, 1, 'cms', '\euro\modules\site\milestones\MilestonesController', 7, 'list', 'teal');
+UPDATE modules SET pos = pos + 1 WHERE pos > 7;
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('documents', 1, 1, 1, 'cms', '\euro\modules\site\documents\DocumentsController', 8, 'file alternate', 'teal');
+UPDATE modules SET pos = pos + 1 WHERE pos > 8;
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('banners', 1, 0, 0, '', '\euro\modules\site\banners\BannersController', 9, '', '');
+UPDATE modules SET classname = '\euro\modules\site\news\NewsController' WHERE name = 'news';
+UPDATE modules SET classname = '\euro\modules\site\galleries\GalleriesController' WHERE name = 'galleries';
+UPDATE modules SET classname = '\euro\modules\site\pages\PagesController' WHERE name = 'pages';
+UPDATE modules SET classname = '\euro\modules\administration\uploads\UploadsController' WHERE name = 'uploads';

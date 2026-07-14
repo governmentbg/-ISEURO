@@ -1,0 +1,62 @@
+.counter {
+    width: fit-content;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+
+    &__title {
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: none;
+    }
+
+    &__list {
+        display: flex;
+
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+
+        li {
+            padding: 0 $main-gutter;
+            border-right: 1px solid $black-100;
+            color: $black-50;
+            font-size: 0.75rem;
+            text-align: center;
+            line-height: 1;
+
+            flex: 0 0 23%;
+
+            span {
+                display: block;
+                color: $black-100;
+                font-size: 2rem;
+                font-weight: 800;
+            }
+
+            &:last-child {
+                border-right: 0;
+            }
+        }
+    }
+}
+
+@include respond-max(md) {
+    .counter {
+        // display: none;
+        margin-right: auto;
+        &__title {
+            font-size: 0.875rem;
+        }
+        &__list {
+            li {
+                font-size: 0.8rem;
+
+                span {
+                    font-size: 1.2rem;
+                }
+            }
+        }
+    }
+}

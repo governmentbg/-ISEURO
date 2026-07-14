@@ -1,0 +1,11 @@
+version: "3"
+
+services:
+    apppub:
+        environment:
+            DEBUG: "false"
+            ENVCACHE: "true"
+            LANGCACHE: "true"
+            ASSETCACHE: "true"
+            TRANSLATIONS: "false"
+            STORAGE_REQ: ""

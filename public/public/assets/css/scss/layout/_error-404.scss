@@ -1,0 +1,51 @@
+.error {
+    margin-top: $main-gutter * 6;
+    margin-bottom: $main-gutter * 6;
+    text-align: center;
+
+    &__title {
+        margin-bottom: $main-gutter * 2;
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+
+        &:before {
+            content: '';
+            display: block;
+            margin-bottom: $main-gutter * 2;
+            height: 304px;
+            width: 100%;
+        }
+    }
+
+    p {
+        font-size: 1.25rem;
+        font-weight: 800;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: $main-gutter * 2;
+        margin-bottom: $main-gutter * 2;
+
+        color: $black-50;
+
+        font-size: 1.25rem;
+        line-height: 1.8;
+    }
+}
+
+.error--404 {
+    .error__title:before {
+        background: url(../images/svg/error-404.svg) center no-repeat;
+    }
+}
+
+.error--500 {
+    .error__title:before {
+        height: 180px;
+        background: url(../images/svg/error-500.svg) center no-repeat;
+    }
+}

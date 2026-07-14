@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="2"
+    autoloader="../../vendor/autoload.php"
+    resolveFromConfigFile="true"
+    useDocblockTypes="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="../../app/classes" />
+        <directory name="../../public" />
+        <directory name="../../scripts" />
+        <ignoreFiles>
+            <directory name="../../vendor" />
+            <directory name="../../app/classes/*/modules/*/views" />
+        </ignoreFiles>
+    </projectFiles>
+    <issueHandlers>
+        <RiskyTruthyFalsyComparison errorLevel="suppress" />
+        <PossiblyUndefinedArrayOffset errorLevel="suppress" />
+        <MoreSpecificReturnType errorLevel="suppress" />
+        <LessSpecificReturnStatement errorLevel="suppress" />
+        <RiskyTruthyFalsyComparison errorLevel="suppress" />
+        <PossiblyInvalidArgument>
+            <errorLevel type="suppress">
+                <referencedFunction name="vakata\collection\Collection::from" />
+            </errorLevel>
+        </PossiblyInvalidArgument>
+        <InvalidArgument>
+            <errorLevel type="suppress">
+                <referencedFunction name="vakata\collection\Collection::from" />
+            </errorLevel>
+        </InvalidArgument>
+    </issueHandlers>
+    <universalObjectCrates>
+        <class name="vakata\database\schema\Entity" />
+    </universalObjectCrates>
+</psalm>

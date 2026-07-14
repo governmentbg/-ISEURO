@@ -1,0 +1,126 @@
+.sitemap {
+    list-style: none;
+    margin-bottom: 0;
+
+    padding: 0 $main-gutter/2 $main-gutter $main-gutter/2;
+
+    &__title {
+        font-size: 1.1rem;
+        color: $blue-100;
+        margin-top: $main-gutter;
+        margin-left: $main-gutter/2;
+        margin-right: $main-gutter/2;
+
+        a {
+            text-decoration: none !important;
+        }
+    }
+
+    &__link {
+        color: $text-color !important;
+        font-weight: 700;
+
+        &:hover,
+        &:focus {
+            color: $yellow-120;
+        }
+    }
+
+    a {
+        display: inline-block;
+        margin-top: $main-gutter/2;
+        margin-bottom: $main-gutter/2;
+        font-size: 0.85rem;
+        line-height: 1.1;
+        text-decoration: none !important;
+    }
+
+    li {
+        ul {
+            list-style: none;
+            margin-bottom: 0;
+            padding-left: 0;
+
+            li {
+                &:before {
+                    display: none !important;
+                }
+            }
+        }
+        ul > li > a {
+            padding-left: $main-gutter * 2;
+            background: url(../images/svg/dots-9-grey.svg) left center no-repeat;
+            font-weight: 400 !important;
+        }
+    }
+
+    &__table {
+        margin-top: $main-gutter * 6;
+        margin-bottom: $main-gutter * 6;
+        div[class*='col'] {
+            border-top: 1px solid $black-10;
+        }
+    }
+}
+
+@include respond-min(md) {
+    .sitemap {
+        &__table {
+            div[class*='col'] {
+                border-top: 1px solid $black-10;
+                border-left: 1px solid $black-10;
+
+                &:nth-child(-n + 2) {
+                    border-top: 1px solid $black-10;
+                }
+
+                &:nth-child(odd) {
+                    border-left: 1px solid $black-10;
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.5px) {
+    .sitemap {
+        &__table {
+            div[class*='col'] {
+                &:nth-child(even) {
+                    border-right: 1px solid $black-10;
+                }
+
+                &:last-child,
+                &:nth-last-child(2) {
+                    border-bottom: 1px solid $black-10;
+                }
+            }
+        }
+    }
+}
+
+@include respond-min(lg) {
+    .sitemap {
+        &__table {
+            div[class*='col'] {
+                border-top: none;
+                border-left: none;
+                border-right: 1px solid $black-10;
+                border-bottom: 1px solid $black-10;
+
+                &:nth-child(-n + 4) {
+                    border-top: 1px solid $black-10;
+                }
+
+                &:nth-child(odd) {
+                    border-left: none;
+                }
+
+                &:nth-child(4n + 5),
+                &:first-child {
+                    border-left: 1px solid $black-10;
+                }
+            }
+        }
+    }
+}

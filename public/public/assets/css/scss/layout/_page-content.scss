@@ -1,0 +1,146 @@
+.page-section {
+    .banner-card {
+        a {
+            color: $blue-100;
+        }
+    }
+}
+
+.page-content,
+.article-content {
+    padding-top: $main-gutter * 4;
+    padding-bottom: $main-gutter * 4;
+
+    p:last-of-type:not(:first-of-type) {
+        margin-bottom: 0;
+    }
+
+    h2:not([class]),
+    h3:not([class]) {
+        color: $blue-100;
+        font-weight: 800;
+        margin-top: $main-gutter * 2;
+    }
+
+    h3:not([class]),
+    h4:not([class]) {
+        color: $blue-100;
+    }
+
+    h3:not([class]) {
+        font-size: 1.5rem;
+    }
+
+    h4:not([class]) {
+        font-size: 1.25rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    h2:not([class]),
+    h3:not([class]),
+    h4:not([class]) {
+        color: $blue-100;
+        margin-top: $main-gutter * 2;
+    }
+
+    a:not([class]) {
+        color: $blue-100;
+        font-weight: 700;
+        text-decoration: underline;
+
+        &:hover,
+        &:focus,
+        &:visited {
+            color: $yellow-120;
+        }
+    }
+
+    ul:not([class]) {
+        list-style: none;
+
+        li {
+            position: relative;
+
+            &:before {
+                content: '';
+                position: absolute;
+                left: -#{$main-gutter};
+                top: 12px;
+                display: block;
+                width: 4px;
+                height: 5px;
+
+                background-color: $text-color;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    table,
+    .table {
+        $table-cell-padding-y: 0.5rem;
+        $table-cell-padding-x: 0.5rem;
+
+        $table-color: $text-color;
+        $table-bg: white;
+        $table-accent-bg: transparent;
+        $table-active-bg: rgba($blue-75, 0.5);
+
+        $table-hover-bg: rgba($blue-75, 0.5);
+
+        $table-border-width: 1px;
+        $table-border-color: $border-grey;
+
+        $table-caption-color: $blue-100;
+
+        width: 100%;
+        font-size: 0.875rem;
+        line-height: 2;
+
+        > :not(caption) > * {
+            td,
+            th {
+                border-width: 2px;
+                border-color: transparent;
+            }
+            &:hover {
+                background-color: rgba($blue-5, 0.3);
+            }
+        }
+
+        > :not(caption) > * > * {
+            padding: $table-cell-padding-y $table-cell-padding-x;
+            color: $table-color;
+        }
+
+        > tbody {
+            vertical-align: inherit;
+        }
+
+        > thead {
+            color: $blue-100;
+            vertical-align: bottom;
+            border-bottom: 1px solid $table-border-color;
+            text-transform: uppercase;
+            line-height: 2;
+
+            tr {
+                &:hover {
+                    background-color: transparent;
+                }
+            }
+
+            th {
+                color: $blue-100;
+                background-color: rgba($blue-5, 0.5);
+                border-color: white;
+            }
+        }
+
+        .video-js {
+            height: unset;
+            aspect-ratio: 16/9;
+        }
+    }
+}
