@@ -1,0 +1,11 @@
+DROP TABLE forum_topic_files CASCADE CONSTRAINTS;
+DROP TABLE forum_post_files CASCADE CONSTRAINTS;
+DROP TABLE user_forums CASCADE CONSTRAINTS;
+DROP TABLE forum_posts CASCADE CONSTRAINTS;
+DROP TABLE forum_topics CASCADE CONSTRAINTS;
+DROP TABLE forums CASCADE CONSTRAINTS;
+
+DELETE FROM permissions WHERE perm LIKE 'forums';
+DELETE FROM permissions WHERE perm LIKE 'forums/%';
+DELETE FROM modules WHERE name LIKE 'forums';
+DELETE FROM modules WHERE name LIKE 'topics';

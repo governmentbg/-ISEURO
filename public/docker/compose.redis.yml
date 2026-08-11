@@ -1,0 +1,9 @@
+version: "3"
+
+services:
+    apppub:
+        environment:
+            CACHE: "redis"
+            STORAGE_CACHE: "cache:6379"
+    cachepub:
+        image: redis:latest

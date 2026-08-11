@@ -1,0 +1,42 @@
+.social {
+    text-align: right;
+
+    &__title {
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-transform: none;
+    }
+
+    &__link {
+        display: inline-block;
+        width: 25px;
+        height: 25px;
+        margin: $main-gutter/4;
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        &--facebook {
+            background-image: url(../images/svg/facebook-bw.svg);
+        }
+        &--instagram {
+            background-image: url(../images/svg/instagram-bw.svg);
+        }
+        &--twitter {
+            background-image: url(../images/svg/twitter-bw.svg);
+        }
+        &--linkedin {
+            background-image: url(../images/svg/linkedin-bw.svg);
+        }
+        &--tiktok {
+            background-image: url(../images/svg/tiktok-bw.svg);
+        }
+
+        &:first-of-type {
+            margin-left: 0;
+        }
+
+        &:last-of-type {
+            margin-right: 0;
+        }
+    }
+}

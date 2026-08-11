@@ -1,0 +1,25 @@
+.logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    font-weight: 500;
+    line-height: 1.1;
+
+    span {
+        display: block;
+        font-weight: 800;
+        font-size: 1.25rem;
+        // letter-spacing: -0.5px;
+    }
+
+    padding-left: 7rem;
+    height: 5rem;
+    background: url(../images/svg/mf-logo.svg) left center no-repeat;
+    background-size: contain;
+
+    &--bnb {
+        background: url(../images/svg/logo-bnb.svg) left center no-repeat;
+        background-size: contain;
+    }
+}

@@ -1,0 +1,212 @@
+.event {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding-left: $main-gutter * 2;
+    // border-left: 1px solid white;
+    padding-bottom: $main-gutter * 6;
+
+    &:hover,
+    &:focus {
+        color: black;
+    }
+
+    &__date {
+        color: $blue-100;
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: $main-gutter * 2;
+
+        span {
+            color: $black-50;
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+    }
+
+    &__title {
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    &__meta {
+        font-weight: 800;
+    }
+
+    &:has(.event__date:nth-child(2)) {
+        .event__date:first-child {
+            position: relative;
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                display: inline-block;
+                width: 1px;
+                height: 100%;
+                border-right: 1px dashed $blue-100;
+
+                transform: rotate(10deg);
+            }
+        }
+    }
+
+    &--passed {
+        opacity: 0.5;
+
+        &:focus,
+        &:hover {
+            opacity: 1;
+        }
+    }
+}
+
+.events-calendar {
+    width: 100%;
+    padding-top: 0;
+
+    &__wrapper {
+        position: sticky;
+        top: 120px;
+    }
+
+    .vanilla-calendar {
+        &-header {
+            min-height: $main-gutter * 4;
+        }
+        &-month {
+            color: $blue-100;
+            font-size: 1.125rem;
+        }
+        &-week {
+            &__day {
+                color: $blue-100;
+            }
+        }
+        &-day {
+            &__btn {
+                font-size: 0.875rem;
+                &_today {
+                    background-color: $border-grey;
+                    color: $blue-100;
+
+                    &:hover,
+                    &:focus {
+                        background-color: $blue-25;
+                        color: inherit;
+                    }
+                }
+                &_weekend {
+                    color: $yellow-120;
+
+                    &:hover,
+                    &:focus {
+                        background-color: $yellow-light;
+                    }
+
+                    &.vanilla-calendar-day__btn_today {
+                        color: $blue-100;
+                    }
+
+                    &.vanilla-calendar-day__btn_selected,
+                    &.vanilla-calendar-day__btn_holiday.vanilla-calendar-day__btn_selected,
+                    &.vanilla-calendar-day__btn_selected:hover,
+                    &.vanilla-calendar-day__btn_holiday.vanilla-calendar-day__btn_selected:hover {
+                        background-color: $yellow;
+                        color: $blue-100;
+                    }
+                }
+
+                &_selected {
+                    background-color: $blue-100;
+
+                    &,
+                    &:hover,
+                    &:focus {
+                        background-color: $blue-100;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.event-carousel {
+    &__btn {
+        width: 12%;
+        &.carousel-control-next {
+            right: -12%;
+        }
+
+        &.carousel-control-prev {
+            left: -12%;
+        }
+    }
+}
+
+@media (max-width: 1659px) {
+    .event-carousel {
+        &__btn {
+            width: 50px;
+            &.carousel-control-next {
+                right: -40px;
+            }
+
+            &.carousel-control-prev {
+                left: -40px;
+            }
+        }
+    }
+}
+
+@include respond-max(xxl) {
+    .event-carousel {
+        &__btn {
+            width: 50px;
+            &.carousel-control-next {
+                right: -25px;
+            }
+
+            &.carousel-control-prev {
+                left: -25px;
+            }
+        }
+    }
+}
+
+@include respond-max(lg) {
+    .event {
+        &__date {
+            font-size: 2rem;
+        }
+    }
+
+    .event-carousel {
+        &__btn {
+            background-color: rgba(255, 255, 255, 0.09);
+            width: 50px;
+            &.carousel-control-next {
+                right: 0px;
+            }
+
+            &.carousel-control-prev {
+                left: 0px;
+            }
+        }
+    }
+
+    .events-calendar__wrapper {
+        margin-bottom: $main-gutter * 4;
+    }
+}
+
+@include respond-max(md) {
+    .event-carousel {
+        &__btn {
+            display: none;
+        }
+    }
+}

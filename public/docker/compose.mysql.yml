@@ -1,0 +1,6 @@
+version: "3"
+
+services:
+    apppub:
+        environment:
+            DATABASE: "mysql://root:password@database/webadmin"

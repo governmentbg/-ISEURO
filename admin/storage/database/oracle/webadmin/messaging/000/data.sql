@@ -1,0 +1,1 @@
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('notifications', 1, 0, 0, '', '\webadmin\modules\common\notifications\NotificationsController', 22, 'chat', 'blue');

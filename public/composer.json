@@ -1,0 +1,111 @@
+{
+    "name" : "vakata/base",
+    "description" : "A basic platform for building apps",
+    "license" : "proprietary",
+    "type": "project",
+    "config" : {
+        "optimize-autoloader" : true,
+        "classmap-authoritative": true,
+        "sort-packages" : true,
+        "bin-compat": "full",
+        "platform-check" : false,
+        "allow-plugins": {
+            "dg/composer-cleaner": true,
+            "mouf/nodejs-installer": true,
+            "vakata/frontend-dependencies": true
+        }
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/vakata/nodejs-installer"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/vakata/web-push-php.git"
+        }
+    ],
+    "require": {
+        "php" : "^8.1",
+        "ext-mbstring" : "*",
+        "ext-iconv" : "*",
+        "ext-openssl" : "*",
+        "ext-zip" : "*",
+        "ext-simplexml" : "*",
+        "ext-sockets" : "*",
+        "league/plates": "^3.3",
+        "monolog/monolog": "^1.22",
+        "vakata/cache": "^3.0",
+        "vakata/certificate": "^5.5",
+        "vakata/collection": "^1.5",
+        "vakata/config": "^2.0",
+        "vakata/database": "^5.0",
+        "vakata/downloader": "^1.0",
+        "vakata/di": "^3.0",
+        "vakata/events": "^1.0",
+        "vakata/files": "^3.4",
+        "vakata/http": "^3.0",
+        "vakata/ids": "^2.0",
+        "vakata/image": "^2.1",
+        "vakata/intl": "^2.0",
+        "vakata/jwt": "^4.0",
+        "vakata/mail": "^1.2",
+        "vakata/migrations": "^1.1",
+        "vakata/phptree": "^3.1",
+        "vakata/random": "^2.0",
+        "vakata/session": "^3.0"
+    },
+    "require-dev" : {
+        "dg/composer-cleaner": "^2.2",
+        "roave/security-advisories": "dev-latest",
+        "vakata/frontend-dependencies": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "base\\": "app/classes/base/",
+            "webpublic\\": "app/classes/webpublic/",
+            "schema\\": "app/classes/schema/",
+            "tests\\" : "tests",
+            "euro\\": "app/classes/euro/"
+        }
+    },
+    "extra": {
+        "cleaner-ignore": {
+            "vakata/nodejs-installer": true,
+            "mouf/nodejs-installer": true
+        },
+        "mouf": {
+            "nodejs": {
+                "forceLocal": true
+            }
+        },
+        "vakata" : {
+            "frontend-dependencies" : {
+                "install" : false,
+                "update" : false,
+                "target" : "public/assets/static/",
+                "dependencies" : {
+                }
+            }
+        }
+    },
+    "scripts": {
+        "tools": "@php tools/download.php",
+        "phpstan": [ "@php tools/phpstan.phar clear-result-cache", "@php tools/phpstan.phar analyze -c ./tools/config/.phpstan.neon" ],
+        "psalm": "@php tools/psalm.phar --config=./tools/config/.psalm.xml --no-diff --no-progress --no-suggestions --no-cache",
+        "phpmd": "@php tools/phpmd.phar ./ text ./tools/config/.phpmd.xml --exclude */views/*,*/vendor/*,*/tests/*",
+        "phpcs": "@php tools/phpcs.phar --standard=PSR12 --extensions=php --exclude=PSR12.Files.FileHeader --ignore=*/vendor/*,*/node_modules/*,*/storage/* ./",
+        "phpcsfix": "@php tools/phpcbf.phar --standard=PSR12 --extensions=php --ignore=*/vendor/*,*/node_modules/*,*/storage/* ./",
+        "phpunit": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php tools/phpunit.phar --bootstrap vendor/autoload.php tests"
+        ],
+        "runner": [ "@php scripts/run.php" ],
+        "static" : [ "@phpstan", "@psalm", "@phpmd" ],
+        "analyze" : [ "@static", "@phpcs" ],
+        "test" : [ "@analyze", "@phpunit" ],
+        "cache" : [ "@runner permissions", "@runner cache:clean", "@runner cache:langs", "@runner cache:env" ],
+        "frontend": [ "@frontend-dependencies" ],
+        "setup" : [ "@runner setup", "@frontend", "@cache" ]
+    }
+}

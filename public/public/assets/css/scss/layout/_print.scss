@@ -1,0 +1,89 @@
+@media print {
+    img,
+    svg,
+    video,
+    .main-nav,
+    .accessibility-controls,
+    .a11y-tools,
+    .widget,
+    .article-media,
+    .article-tools,
+    .page-section,
+    .map,
+    .btn:not(.accord__btn[aria-expanded="true"], .tabs__btn),
+    .footer,
+    .home-section--news,
+    .home-section--video,
+    .home-section--timeline,
+    .home-section--calculator,
+    .big-hero__content,
+    #documents {
+        display: none !important;
+    }
+
+    .home-section {
+        min-height: unset;
+        .section-title {
+            font-size: 1.5rem;
+        }
+
+        .accord__btn {
+        }
+        .tabs__btn {
+            font-size: 1.2rem;
+        }
+    }
+
+    .article__title {
+        font-size: 1.5rem;
+    }
+
+    .article-content {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .header {
+        & * {
+            // text-align: center;
+            font-size: 1rem;
+
+            span,
+            .header__phone,
+            .counter__list li span {
+                font-size: 1.2rem;
+            }
+        }
+    }
+
+    .article {
+        border-top: none;
+        margin-top: 0;
+    }
+
+    main {
+        box-shadow: none;
+    }
+
+    .col-md-4 {
+        width: 33%;
+    }
+
+    @page {
+        size: A4;
+    }
+
+    @page :left {
+        margin-left: 2cm;
+    }
+
+    @page :right {
+        margin-left: 2cm;
+    }
+
+    // @page :right {
+    //     @top-center {
+    //         content: "This page is intentionally left blank.";
+    //     }
+    // }
+}

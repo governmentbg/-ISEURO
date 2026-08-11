@@ -1,0 +1,171 @@
+.page-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: $blue-100;
+
+    padding-top: $main-gutter * 8;
+    padding-bottom: $main-gutter * 4;
+
+    &__title {
+        width: 100%;
+        font-weight: 800;
+        color: $blue-100;
+        font-size: 4.5rem;
+        text-align: center;
+
+        span {
+            display: block;
+            font-size: 0.87rem;
+            font-weight: 500;
+        }
+    }
+}
+
+.page-breadcrumbs {
+    --bs-breadcrumb-divider: '/';
+    color: $blue-100;
+
+    &__link {
+        display: inline-block;
+        // margin: 0 $main-gutter/2;
+        color: inherit;
+        font-weight: 500;
+        text-align: center;
+        text-decoration: underline;
+        // border-bottom: 1px solid $blue-100;
+        // text-decoration: underline;
+    }
+}
+
+.page-section {
+    margin-top: $main-gutter * 4;
+    padding-top: $main-gutter * 4;
+    padding-bottom: $main-gutter * 4;
+
+    &__title {
+        color: $blue-100;
+        font-weight: 800;
+        font-size: 2rem;
+        margin-bottom: $main-gutter * 2;
+    }
+}
+
+.page-nav {
+    padding-top: $main-gutter;
+    padding-bottom: $main-gutter * 4;
+
+    &__list {
+        display: inline-flex;
+        padding: 10px;
+        border-radius: 32px;
+
+        background-color: $blue-5;
+
+        .page-item {
+            &:last-child,
+            &:first-child {
+                .page-link {
+                    border-top-left-radius: 50%;
+                    border-bottom-left-radius: 50%;
+                    border-top-right-radius: 50%;
+                    border-bottom-right-radius: 50%;
+
+                    border-color: transparent;
+
+                    &:hover,
+                    &:focus {
+                        background-color: $blue-5;
+                        color: white;
+                    }
+                }
+            }
+
+            &:not(:first-child) .page-link {
+                margin-left: 0;
+            }
+
+            .page-link {
+                display: flex;
+                width: 48px;
+                height: 48px;
+                justify-content: center;
+                align-items: center;
+
+                color: black;
+                font-weight: 700;
+
+                border-radius: 50%;
+                background-color: $blue-5;
+                border: 0px solid transparent;
+
+                &:hover,
+                &:focus {
+                    background-color: $blue-100;
+                    color: white;
+                }
+            }
+
+            .page-active {
+                background-color: $blue-100;
+                color: white;
+            }
+
+            .page-prev {
+                background: url(../images/svg/timeline-prev.svg) center no-repeat;
+                background-size: cover;
+                &:focus,
+                &:hover {
+                    background: url(../images/svg/timeline-prev-active.svg) center no-repeat;
+                    background-size: cover;
+                }
+            }
+
+            .page-next {
+                background: url(../images/svg/timeline-next.svg) center no-repeat;
+                background-size: cover;
+
+                &:focus,
+                &:hover {
+                    background: url(../images/svg/timeline-next-active.svg) center no-repeat;
+                    background-size: cover;
+                }
+            }
+        }
+    }
+}
+
+@include respond-max(xxl) {
+    .page-header {
+        padding-top: $main-gutter * 6;
+        padding-bottom: $main-gutter * 4;
+
+        &__title {
+            font-size: 3.2rem;
+            text-align: center;
+        }
+    }
+}
+
+@include respond-max(md) {
+    .page-header {
+        padding-top: $main-gutter * 2;
+        padding-bottom: $main-gutter * 2;
+
+        &__title {
+            font-size: 2.5rem;
+        }
+
+        & + .g-5 {
+            --bs-gutter-x: 0;
+        }
+    }
+
+    .page-section {
+        margin-top: 0;
+        padding-top: 0;
+    }
+}

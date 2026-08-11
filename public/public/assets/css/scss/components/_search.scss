@@ -1,0 +1,99 @@
+.search {
+    position: relative;
+
+    &__toggle {
+        position: relative;
+        display: block;
+        top: 0px;
+        right: -5px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+
+        z-index: 10;
+
+        // &[aria-expanded] {
+        //     z-index: 10;
+        // }
+
+        &[aria-expanded='true'] {
+            &,
+            &:hover,
+            &:focus {
+                background: url(../images/svg/icon-search-hover.svg) center no-repeat;
+                background-color: $blue-100;
+            }
+        }
+
+        &[aria-expanded='false'] {
+            background: url(../images/svg/icon-search-hover.svg) center no-repeat;
+
+            &:hover,
+            &:focus {
+                background: url(../images/svg/icon-search-normal.svg) center no-repeat;
+                background-color: white;
+            }
+        }
+    }
+
+    &__input {
+        position: relative;
+        // display: none;
+        width: 100%;
+        padding: 10px 24px;
+        border: 0px;
+        border-radius: 32px !important;
+        background-color: $blue-25;
+
+        z-index: 0;
+
+        &::placeholder {
+            color: $blue-100;
+            font-weight: 700;
+        }
+
+        &:focus,
+        &:focus-visible {
+            background-color: $blue-5;
+            color: $blue-120;
+            font-weight: 700;
+        }
+    }
+
+    &__form {
+        width: 0%;
+        display: none;
+        position: absolute;
+        top: 0;
+        right: -#{$main-gutter/2};
+        // left: $main-gutter;
+        // right: $main-gutter;
+    }
+
+    &__form--open {
+        display: flex;
+        width: calc(70vw);
+        max-width: calc(760px - 40px);
+    }
+}
+
+@include respond-max(lg) {
+    .search__form {
+        right: 0;
+    }
+    .search__form--open {
+        // top: $main-gutter * 1.7;
+        width: calc(100vw - #{$main-gutter * 4});
+    }
+
+    .search__input {
+        padding-right: $main-gutter * 3;
+    }
+
+    .search__toggle {
+        width: 32px;
+        height: 32px;
+
+        background-size: 16px;
+    }
+}

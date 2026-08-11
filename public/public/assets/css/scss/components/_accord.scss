@@ -1,0 +1,37 @@
+.accord {
+    &__item {
+        margin-bottom: $main-gutter/2;
+    }
+    &__btn {
+        width: 100%;
+        padding: $main-gutter * 1.6 2.25rem;
+        padding-right: 3.75rem;
+
+        font-size: 1.125rem;
+        text-align: left;
+        font-weight: 600;
+        line-height: 1.3;
+
+        border-radius: 2.25rem;
+
+        background: url(../images/svg/plus.svg) right 1.5rem center no-repeat;
+        background-size: 26px;
+
+        &:not(.collapsed) {
+            background: url(../images/svg/close.svg) right 1.5rem center no-repeat;
+            background-size: 26px;
+        }
+
+        &:focus,
+        &:hover,
+        &:not(.collapsed) {
+            background-color: $blue-5;
+            box-shadow: 5px 17px 10px -10px #d9d9d9;
+        }
+    }
+
+    &__content {
+        scroll-margin: 60px;
+        padding: $main-gutter * 2;
+    }
+}

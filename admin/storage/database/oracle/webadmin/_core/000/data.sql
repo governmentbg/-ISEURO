@@ -1,0 +1,90 @@
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('Password', '{ "minLength" : 8, "doNotMatchUser" : true, "doNotContainUser" : true, "minStrength" : 3, "doNotUseBad" : 2500, "doNotUseSame" : true, "changeEvery" : "10 years", "changeFirst" : true, "allowPlainText" : false }', 1, 0, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('Certificate', '{}', 2, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('CertificateAdvanced', '{ "ocsp" : true, "crl" : true, "selfsigned" : false, "roots" : { "identifier" : "-----BEGIN CERTIFICATE----..." } }', 3, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('LDAP', '{ "host" : "127.0.0.1", "base" : "DC=host,DC=ad", "user" : null, "pass" : null, "attr" : "name,mail,userPrincipalName,distinguishedName" } ', 4, 1, '{"ip":["10.0.0.0/16"]}');
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('SMTP', '{ "host" : "127.0.0.1" }', 5, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('StampIT', '{ "public" : "oVGQjtygtjdK067X5limM8Cs5w2yiub0", "private" : "7pdKy3cQp9I3MMCpeq7A49qFRIMfyLCg", "permissions" : "pid,name,mail,organization" }', 6, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('AzureAD', '{ "public" : "...", "private" : "...", "permissions" : null, "tenant" : "" }', 7, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('Facebook', '{ "public" : "...", "private" : "...", "permissions" : null }', 8, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('Github', '{ "public" : "...", "private" : "...", "permissions" : null }', 9, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('Google', '{ "public" : "...", "private" : "...", "permissions" : null }', 10, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('LinkedIn', '{ "public" : "...", "private" : "...", "permissions" : null }', 11, 1, null);
+INSERT INTO authentication (authenticator, settings, position, disabled, conditions) VALUES ('Microsoft', '{ "public" : "...", "private" : "...", "permissions" : null }', 12, 1, null);
+
+INSERT INTO users (name, mail, tfa, disabled, avatar, avatar_data) VALUES ('Администратор', 'admin@local.tld', 0, 0, NULL, NULL);
+
+INSERT INTO permissions (perm, created) VALUES ('dashboard/errors', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('errors', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('modules', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('groups', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('log', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('log/viewraw', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('mail', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('maildb', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('authentication', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('organization', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('permissions', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('settings', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('settings/adminer', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('settings/files', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('settings/shell', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('translation', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('uploads', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('users', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('pending', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('users/impersonate', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('users/master', SYSTIMESTAMP);
+INSERT INTO permissions (perm, created) VALUES ('config', SYSTIMESTAMP);
+
+INSERT INTO organization (lft, rgt, lvl, pid, pos, title) VALUES (1, 2, 0, NULL, 0, 'Корен');
+
+INSERT INTO grps (name, created) VALUES ('Супер администратори', SYSTIMESTAMP);
+INSERT INTO grps (name, created) VALUES ('Обикновени', SYSTIMESTAMP);
+
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'dashboard/errors', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'errors', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'groups', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'log', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'log/viewraw', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'mail', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'maildb', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'authentication', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'organization', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'permissions', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'settings', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'settings/adminer', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'settings/files', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'settings/shell', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'translation', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'uploads', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'users', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'pending', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'modules', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'users/impersonate', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'users/master', SYSTIMESTAMP);
+INSERT INTO group_permissions (grp, perm, created) VALUES (1, 'config', SYSTIMESTAMP);
+
+INSERT INTO user_groups (usr, grp, main, created) VALUES (1, 1, 1, SYSTIMESTAMP);
+INSERT INTO user_groups (usr, grp, main, created) VALUES (1, 2, 0, SYSTIMESTAMP);
+
+INSERT INTO user_organizations (usr, org) VALUES (1, 1);
+
+INSERT INTO user_providers (provider, id, usr, name, data, created, used) VALUES ('PasswordDatabase', 'admin', 1, '', '$2y$10$98aIL6pV51r.HlzwIbJ7aeCUL9R8C0CmdtMeIc66VRGk8lA8O8k2.', SYSTIMESTAMP, NULL);
+
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('dashboard', 1, 0, 1, '', '\webadmin\modules\common\dashboard\Dashboard', 0, 'home', 'purple');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('users', 1, 1, 1, 'administration', '\webadmin\modules\administration\users\UsersController', 9, 'user', 'orange');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('pending', 1, 1, 1, 'administration', '\webadmin\modules\administration\pending\PendingController', 10, 'user plus', 'teal');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('organization', 1, 1, 1, 'administration', '\webadmin\modules\administration\organization\OrganizationController', 11, 'sitemap', 'yellow');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('groups', 1, 1, 1, 'administration', '\webadmin\modules\administration\groups\GroupsController', 12, 'users', 'olive');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('permissions', 1, 1, 1, 'administration', '\webadmin\modules\administration\permissions\PermissionsController', 13, 'lock', 'green');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('translation', 1, 1, 1, 'administration', '\webadmin\modules\administration\translation\TranslationController', 14, 'language', 'purple');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('mail', 0, 1, 1, 'administration', '\webadmin\modules\administration\mail\MailController', 15, 'mail', 'teal');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('maildb', 1, 1, 1, 'administration', '\webadmin\modules\administration\maildb\MailDBController', 16, 'mail', 'teal');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('uploads', 1, 1, 1, 'administration', '\webadmin\modules\administration\uploads\UploadsController', 17, 'upload', 'brown');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('log', 1, 1, 1, 'administration', '\webadmin\modules\administration\log\LogController', 18, 'book', 'blue');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('errors', 1, 1, 1, 'administration', '\webadmin\modules\administration\errors\ErrorsController', 19, 'bug', 'red');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('config', 1, 1, 1, 'administration', '\webadmin\modules\administration\config\ConfigController', 20, 'cog', 'yellow');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('authentication', 1, 1, 1, 'administration', '\webadmin\modules\administration\authentication\AuthenticationController', 21, 'sign in', 'red');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('modules', 1, 1, 1, 'administration', '\webadmin\modules\administration\modules\ModulesController', 22, 'puzzle', 'purple');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('settings', 1, 1, 1, 'administration', '\webadmin\modules\administration\settings\SettingsController', 23, 'cogs', 'black');
+INSERT INTO modules (name, loaded, dashboard, menu, parent, classname, pos, icon, color) VALUES ('profile', 1, 0, 0, '', '\webadmin\modules\common\profile\ProfileController', 99, 'user', 'orange');

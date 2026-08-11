@@ -1,0 +1,149 @@
+// @font-face {
+//     font-family: "Montseratt";
+//     src: url(../fonts/montserrat/Montserrat-Regular.ttf);
+//     font-weight: normal;
+//     font-variant: normal;
+// }
+
+// @font-face {
+//     font-family: "Montseratt";
+//     src: url(../fonts/montserrat/Montserrat-Medium.ttf);
+//     font-weight: 500;
+//     font-variant: normal;
+// }
+
+// @font-face {
+//     font-family: "Montseratt";
+//     src: url(../fonts/montserrat/Montserrat-SemiBold.ttf);
+//     font-weight: 600;
+//     font-variant: normal;
+// }
+
+// @font-face {
+//     font-family: "Montseratt";
+//     src: url(../fonts/montserrat/Montserrat-Bold.ttf);
+//     font-weight: 700;
+//     font-variant: normal;
+// }
+
+@font-face {
+    font-family: 'Sofia';
+    src: url(../fonts/sofia/SofiaSans-Regular.woff);
+    font-weight: normal;
+    font-variant: normal;
+}
+
+// @font-face {
+//     font-family: 'Sofia';
+//     src: url(../fonts/sofia/SofiaSans-SemiLight.woff);
+//     font-weight: 300;
+//     font-variant: normal;
+// }
+@font-face {
+    font-family: 'Sofia';
+    src: url(../fonts/sofia/SofiaSans-Medium.woff);
+    font-weight: 500;
+    font-variant: normal;
+}
+// @font-face {
+//     font-family: 'Sofia';
+//     src: url(../fonts/sofia/SofiaSans-MediumItalic.woff);
+//     font-weight: 550;
+//     font-variant: italic;
+// }
+@font-face {
+    font-family: 'Sofia';
+    src: url(../fonts/sofia/SofiaSans-SemiBold.woff);
+    font-weight: 600;
+    font-variant: normal;
+}
+@font-face {
+    font-family: 'Sofia';
+    src: url(../fonts/sofia/SofiaSans-Bold.woff);
+    font-weight: 700;
+    font-variant: normal;
+}
+@font-face {
+    font-family: 'Sofia';
+    src: url(../fonts/sofia/SofiaSans-Black.woff);
+    font-weight: 800;
+    font-variant: normal;
+}
+
+body {
+    font-family: 'Sofia', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: normal;
+    text-rendering: geometricPrecision;
+}
+
+// h1,
+// h2,
+// h3,
+// h4,
+// h5 {
+// font-family: "Sofia", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+//     word-break: break-word;
+//     overflow-wrap: break-word;
+//     hyphens: auto;
+// }
+
+h1,
+h2,
+h3 {
+    // color: $blue-100;
+    text-transform: none;
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.section-title {
+    font-weight: 800;
+    font-size: 4.75rem;
+    line-height: 1;
+
+    span {
+        color: $black-100;
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.6;
+    }
+}
+
+.page-title {
+    font-size: 3.5rem;
+    letter-spacing: -0.5px;
+    line-height: 4rem;
+    // color: $primary-blue;
+    margin-bottom: $main-gutter * 1.5;
+}
+
+.form-title {
+    // color: $primary-blue-dark;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+// .error-404 {
+//     margin-top: $main-gutter * 6;
+//     margin-bottom: $main-gutter * 4;
+//     color: $blue-120;
+//     font-size: 8rem;
+//     font-weight: 800;
+//     line-height: 1;
+
+//     span {
+//         display: block;
+//         font-size: 1.75rem;
+//     }
+// }
+
+@include respond-max(md) {
+    .page-title {
+        font-size: 2.5rem;
+        line-height: 1.3;
+    }
+}

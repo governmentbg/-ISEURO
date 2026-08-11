@@ -1,0 +1,78 @@
+// :root {
+// --variables: goes here;
+// }
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+*:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
+html {
+    box-sizing: border-box;
+    font-size: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 0;
+    // scroll-padding-top: var(--scroll-padding-top, 100px);
+
+    // @media (min-width: 600px) {
+    //     font-size: calc(1em + 0.25 * (100vw - 80em) / 40);
+    //     font-size: -webkit-calc(100% + 0.25 * (100vw - 8000%) / 40);
+    // }
+
+    // Scales by 0.5px for every 100px from 1000px to 2000px
+    // @media (min-width: 1000px) {
+    //     font-size: calc(1em + 0.25 * (100vw - 80em) / 40);
+    //     font-size: -webkit-calc(100% + 0.25 * (100vw - 8000%) / 40);
+    // }
+
+    @include respond-max(md) {
+        font-size: 90%;
+    }
+
+    @include respond-max(sm) {
+        font-size: 80%;
+    }
+}
+
+body {
+    color: $text-color;
+}
+
+img {
+    max-width: 100%;
+}
+
+// *::-webkit-scrollbar {
+//     width: $main-gutter/2;
+// }
+
+// *::-webkit-scrollbar-track {
+//     //   box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+//     background-color: $secondary-blue-light;
+//     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+//     border-radius: 10px;
+// }
+
+// *::-webkit-scrollbar-thumb {
+//     height: 50%;
+//     background-color: darken($primary-blue-dark, 5);
+//     border-radius: 10px;
+//     -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+// }
+
+hr {
+    margin-top: $main-gutter * 1.5;
+    margin-bottom: $main-gutter * 1.5;
+    color: darken($border-grey, 20);
+}

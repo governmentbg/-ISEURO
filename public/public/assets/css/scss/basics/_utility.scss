@@ -1,0 +1,157 @@
+.u-btn,
+.page-content button:not([class]) {
+    display: inline-block;
+    padding: $main-gutter/2 $main-gutter * 2;
+    border-color: transparent;
+    border-radius: 1.5rem;
+
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 600;
+
+    background-color: $black-100;
+
+    &:hover,
+    &:focus {
+        color: white;
+    }
+
+    &--yellow {
+        color: $black-75;
+        background-color: $yellow-120;
+        &:hover,
+        &:focus {
+            background-color: black;
+            color: white;
+        }
+    }
+    &--blue {
+        color: white;
+        background-color: $blue-75;
+        &:hover,
+        &:focus {
+            background-color: $blue-100;
+            color: white;
+        }
+
+        &:link {
+            text-align: center;
+            display: block;
+            width: fit-content;
+            padding: $main-gutter $main-gutter * 3;
+            border-radius: 24px;
+        }
+    }
+}
+
+.u-blue {
+    color: $blue-100;
+}
+
+.u-btn-share {
+    width: 40px;
+    height: 40px;
+    background: url(../images/svg/share.svg) center no-repeat;
+    background-size: 40px;
+
+    &:hover,
+    &:focus,
+    &:focus-within,
+    &.active {
+        background: url(../images/svg/share-hover.svg) center no-repeat;
+        background-size: 40px;
+    }
+}
+
+.u-btn-mail {
+    width: 40px;
+    height: 40px;
+    background: url(../images/svg/mail.svg) center no-repeat;
+
+    &:hover,
+    &:focus {
+        background: url(../images/svg/mail-hover.svg) center no-repeat;
+        background-size: 40px;
+    }
+}
+
+.u-btn-print {
+    width: 40px;
+    height: 40px;
+    background: url(../images/svg/print.svg) center no-repeat;
+
+    &:hover,
+    &:focus {
+        background: url(../images/svg/print-hover.svg) center no-repeat;
+        background-size: 40px;
+    }
+}
+
+.u-label {
+    width: 100%;
+    color: $black-50;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    &-data {
+        font-size: 1.25rem;
+        line-height: 1.4;
+
+        span {
+            display: block;
+        }
+    }
+}
+
+.u-btn-rss {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    margin: $main-gutter/4;
+    background: url(../images/svg/rss.svg) center no-repeat;
+    background-size: cover;
+}
+
+.label-invalid {
+    color: #ff0000;
+    font-size: 0.87rem;
+    padding-left: 0.87rem;
+}
+
+.leaflet-attribution-flag {
+    display: none !important;
+    opacity: 0;
+}
+
+.u-btn-euro {
+    width: 160px;
+    height: 82px;
+    background-size: contain;
+
+    &:link {
+        display: block;
+    }
+
+    &--5 {
+        background-image: url(../images/svg/5.svg);
+    }
+    &--10 {
+        background-image: url(../images/svg/10.svg);
+    }
+    &--20 {
+        background-image: url(../images/svg/20.svg);
+    }
+    &--50 {
+        background-image: url(../images/svg/50.svg);
+    }
+    &--100 {
+        background-image: url(../images/svg/100.svg);
+    }
+    &--200 {
+        background-image: url(../images/svg/200.svg);
+    }
+    &--500 {
+        background-image: url(../images/svg/500.svg);
+    }
+}
